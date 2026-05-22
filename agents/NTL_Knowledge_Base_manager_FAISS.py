@@ -6,10 +6,8 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain.schema import Document
 
-env_vars = {
-    "OPENAI_API_KEY": "REDACTED",
-}
-os.environ.update({k: os.environ.get(k) or v for k, v in env_vars.items()})
+if not os.getenv("OPENAI_API_KEY"):
+    raise RuntimeError("OPENAI_API_KEY is required to build FAISS knowledge embeddings.")
 
 class RAGDatabase:
     def __init__(self, persistent_directory, collection_name="knowledge-faiss"):
